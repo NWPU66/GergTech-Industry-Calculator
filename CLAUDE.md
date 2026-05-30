@@ -7,7 +7,7 @@ GTIC 是面向 Minecraft 整合包 GregTech 的产线比例计算工具，帮助
 ## 技术栈
 
 - **语言**: C++17
-- **构建**: CMake 4.3 + vcpkg (triplet: `x64-windows`)
+- **构建**: CMake 4.3 + Ninja + vcpkg (triplet: `x64-windows`)
 - **编译器**: MSVC (Visual Studio 2022 Community)
 - **窗口**: GLFW 3.x
 - **渲染**: Vulkan 1.x
@@ -21,6 +21,7 @@ GTIC 是面向 Minecraft 整合包 GregTech 的产线比例计算工具，帮助
 | MSVC (`cl.exe`) | `E:\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.42.34433\bin\Hostx64\x64\cl.exe` |
 | vcpkg           | `E:\vcpkg\vcpkg.exe`                                                                         |
 | CMake           | `E:\cmake-4.3.3-windows-x86_64\bin\cmake.exe`                                                |
+| Ninja           | `E:\ninja\ninja.exe`                                                                         |
 
 ## 项目结构
 

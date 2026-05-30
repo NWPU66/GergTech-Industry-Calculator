@@ -70,3 +70,6 @@ Testing/
 
 #.superpowers
 .superpowers/
+
+# imgui.ini
+imgui.ini

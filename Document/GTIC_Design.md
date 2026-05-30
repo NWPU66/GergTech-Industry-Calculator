@@ -279,7 +279,8 @@ Source/
 | MSVC  | `E:\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.42.34433\bin\Hostx64\x64\cl.exe` |
 | vcpkg | `E:\vcpkg\vcpkg.exe`                                                                         |
 | CMake | `E:\cmake-4.3.3-windows-x86_64\bin\cmake.exe`                                                |
+| Ninja | `E:\ninja\ninja.exe`                                                                         |
 
 - vcpkg triplet: `x64-windows`
-- CMake 生成器: `Visual Studio 17 2022`
+- CMake 生成器: `Ninja`
 - vcpkg 依赖: `glfw3`, `vulkan`, `imgui[docking]`, `nlohmann-json`
