@@ -1,2 +1,3 @@
 # GergTech-Industry-Calculator
-GergTech Industry Calculator (GTIC) - A precision calculator for factory games, optimizing production ratios, machine efficiency and industrial process planning.
+
+GTIC (GergTech Industry Calculator) is a dedicated tool for factory-building games. It calculates accurate material input ratios, maximizes machine efficiency, and analyzes complex industrial production workflow to help players optimize in-game factory layouts and output performance.
