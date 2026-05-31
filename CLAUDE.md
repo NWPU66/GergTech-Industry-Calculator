@@ -74,7 +74,7 @@ UI 层 ──依赖──▶ App 层 ──依赖──▶ Core 层
 ### 第一阶段（进行中）
 
 - [x] 架构设计
-- [ ] ImGui + GLFW + Vulkan 最小可运行窗口
+- [x] ImGui + GLFW + Vulkan 最小可运行窗口
 - [ ] 节点图画布基础交互（放置节点、连线）
 - [ ] 配方物料传播算法
 - [ ] SingleBlockMachine 耗时计算

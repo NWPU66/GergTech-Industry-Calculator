@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -19,9 +19,11 @@ find_package(Vulkan REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 
+# search source file in "Source"
+file(GLOB_RECURSE SOURCE_FILES "Source/*.cpp")
 add_executable(GTIC
     Source/main.cpp
-    Source/UI/Renderer.cpp
+    ${SOURCE_FILES}
 )
 
 target_include_directories(GTIC PRIVATE Source)
