@@ -8,6 +8,7 @@ namespace gtic {
 
 namespace core {
 
+// only "RecipeNode" and "GraphEdge" can be broadcastable
 class IBroadcastable {
 public:
   virtual void Broadcast(std::weak_ptr<const IBroadcastable> receiver,

@@ -16,11 +16,9 @@ class ProductionGraph {
   CONFIG_SINGLETON(ProductionGraph);
 
 public:
-  static void InitDefaultGraph();
-
 private:
-  std::vector<std::shared_ptr<RecipeNode>> m_nodes;
-  std::vector<std::shared_ptr<GraphEdge>> m_edges;
+  std::vector<std::shared_ptr<core::RecipeNode>> m_nodes;
+  std::vector<std::shared_ptr<core::GraphEdge>> m_edges;
 };
 
 } // namespace core

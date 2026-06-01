@@ -1,10 +1,12 @@
 #include "Application.h"
 
 #include <GLFW/glfw3.h>
+#include <memory>
 #include <stdexcept>
 #include <utility>
 #include <vector>
 
+#include "UI/RecipeNode.h"
 #include "imgui_impl_glfw.h"
 
 #include "Core/ProductionGraph.h"
@@ -22,7 +24,7 @@ namespace gtic {
 
 void Application::Init() {
   // init core::graph
-  core::ProductionGraph::InitDefaultGraph();
+  //......
 
   // init glfw
   glfwSetErrorCallback(glfw_error_callback);
@@ -55,6 +57,9 @@ void Application::Init() {
   // init ui::renderer
   ui::UIRenderer::GetInstance().Init(m_glfwWindow, std::move(extensions),
                                      main_scale);
+
+  // load Default Nodes
+  LoadDefaultGraph();
 }
 
 void Application::Loop() {
@@ -80,6 +85,19 @@ void Application::Exit() {
 
   glfwDestroyWindow(m_glfwWindow);
   glfwTerminate();
+}
+
+void Application::AddNode() {
+  // auto& coreNode = core::ProductionGraph::AddNode();
+  // auto& uiNode = ui::GraphCanvas::AddNode(coreNode);
+  //......
+}
+
+void Application::LoadDefaultGraph() {
+  // AddNode();
+  // AddNode();
+  // AddNode();
+  //......
 }
 
 } // namespace gtic

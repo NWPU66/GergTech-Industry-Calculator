@@ -5,6 +5,10 @@
 #include <stdexcept>
 #include <vector>
 
+#include "UI/GraphCanvas.h"
+#include "UI/MainWindow.h"
+#include "UI/SubWindow.h"
+
 namespace {
 
 #define ARRAY_SIZE(a) ((int)(sizeof(a) / sizeof(a[0])))
@@ -311,6 +315,7 @@ void ui::UIRenderer::SetupImgui(float mainScale) {
       ImGuiConfigFlags_NavEnableKeyboard; // Enable Keyboard Controls
   io.ConfigFlags |=
       ImGuiConfigFlags_NavEnableGamepad; // Enable Gamepad Controls
+  io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
   // Setup Dear ImGui style
   ImGui::StyleColorsDark();
@@ -352,9 +357,19 @@ void ui::UIRenderer::SetupImgui(float mainScale) {
 }
 
 void ui::UIRenderer::DrawUI() {
-  // Show Demo Window
-  static bool show_demo_window = true;
-  ImGui::ShowDemoWindow(&show_demo_window);
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 3.0f);
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 3.0f);
+
+  // Main Window
+  ui::MainWindow::DrawUI();
+
+  // Sub Windows
+  if (ui::g_showDemoWindow)
+    ImGui::ShowDemoWindow(&ui::g_showDemoWindow);
+  if (ui::g_showDebugPanel)
+    ui::DebugPanel::DrawUI();
+
+  ImGui::PopStyleVar(2);
 }
 
 void ui::UIRenderer::FrameRender() {
