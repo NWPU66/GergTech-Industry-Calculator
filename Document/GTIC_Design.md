@@ -256,7 +256,7 @@ Source/
 │   ├── MainWindow.h / .cpp           # 主窗口 + 菜单栏 + 布局
 │   ├── NodeGraphCanvas.h / .cpp      # 节点图画布交互
 │   ├── NodeEditorPanel.h / .cpp      # 右侧属性编辑面板
-│   └── Renderer.h / .cpp             # Vulkan + ImGui + GLFW 统一初始化
+│   └── UIRenderer.h / .cpp             # Vulkan + ImGui + GLFW 统一初始化
 │
 └── main.cpp
 ```

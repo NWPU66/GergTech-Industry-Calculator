@@ -111,7 +111,7 @@ add_executable(GTIC
     Source/UI/MainWindow.cpp
     Source/UI/NodeGraphCanvas.cpp
     Source/UI/NodeEditorPanel.cpp
-    Source/UI/Renderer.cpp
+    Source/UI/UIRenderer.cpp
 )
 
 target_include_directories(GTIC PRIVATE Source)

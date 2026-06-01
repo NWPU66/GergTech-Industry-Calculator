@@ -19,9 +19,10 @@ find_package(Vulkan REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 
+file(GLOB_RECURSE SOURCE_FILES "Source/*.cpp")
 add_executable(GTIC
     Source/main.cpp
-    Source/UI/Renderer.cpp
+    ${SOURCE_FILES}
 )
 
 target_include_directories(GTIC PRIVATE Source)

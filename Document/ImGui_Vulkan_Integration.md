@@ -304,10 +304,10 @@ vkQueueSubmit(g_Queue, 1, &submit, fd->Fence);
 
 ## 5. 在 GTIC 中的封装方案
 
-将上述流程封装到 `UI/Renderer.cpp` 中：
+将上述流程封装到 `UI/UIRenderer.cpp` 中：
 
 ```cpp
-class Renderer {
+class UIRenderer {
 public:
     bool Init(GLFWwindow* window);
     void BeginFrame();
@@ -333,8 +333,8 @@ int main() {
     glfwInit();
     GLFWwindow* window = glfwCreateWindow(...);
 
-    // Renderer (Vulkan + ImGui 一体化)
-    Renderer renderer;
+    // UIRenderer (Vulkan + ImGui 一体化)
+    UIRenderer renderer;
     renderer.Init(window);
 
     // Main loop
