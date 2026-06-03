@@ -1,15 +1,15 @@
 #include "Application.h"
 
-#include <GLFW/glfw3.h>
-#include <memory>
 #include <stdexcept>
 #include <utility>
 #include <vector>
 
-#include "UI/RecipeNode.h"
 #include "imgui_impl_glfw.h"
 
 #include "Core/ProductionGraph.h"
+#include "Core/Recipe.h"
+#include "UI/GraphCanvas.h"
+#include "UI/IWidget.h"
 #include "UI/UIRenderer.h"
 
 namespace {
@@ -57,13 +57,12 @@ void Application::Init() {
   // init ui::renderer
   ui::UIRenderer::GetInstance().Init(m_glfwWindow, std::move(extensions),
                                      main_scale);
-
-  // load Default Nodes
-  LoadDefaultGraph();
 }
 
 void Application::Loop() {
   while (!glfwWindowShouldClose(m_glfwWindow)) {
+    // load Default Nodes
+    SKIP_AT_FIRST_TIME(INVOKE_ONCE(LoadDefaultGraph()));
 
     // Poll and handle events (inputs, window resize, etc.)
     // You can read the io.WantCaptureMouse, io.WantCaptureKeyboard flags to
@@ -87,17 +86,27 @@ void Application::Exit() {
   glfwTerminate();
 }
 
-void Application::AddNode() {
-  // auto& coreNode = core::ProductionGraph::AddNode();
-  // auto& uiNode = ui::GraphCanvas::AddNode(coreNode);
-  //......
+std::weak_ptr<ui::RecipeNode>
+Application::AddNode(ui::WidgetCreateInfo createInfo, core::Recipe recipe) {
+  auto &coreGraph = core::ProductionGraph::GetInstance();
+  auto &uiGraph = ui::GraphCanvas::GetInstance();
+
+  auto coreNode = coreGraph.AddNode(std::move(recipe));
+  auto uiNode = uiGraph.AddNode({std::move(createInfo), coreNode});
+  return uiNode;
 }
 
 void Application::LoadDefaultGraph() {
-  // AddNode();
-  // AddNode();
-  // AddNode();
-  //......
+#define RECIPE core::Recipe::CreateDefaultRecipe()
+#define WIDGET_INFO ui::IWidget::CreateRandomWidget()
+
+  const int repeat = 3;
+  for (int i = 0; i < repeat; ++i) {
+    AddNode(WIDGET_INFO, RECIPE);
+  }
+
+#undef WIDGET_INFO
+#undef RECIPE
 }
 
 } // namespace gtic

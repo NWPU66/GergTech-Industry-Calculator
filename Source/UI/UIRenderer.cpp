@@ -352,8 +352,10 @@ void ui::UIRenderer::SetupImgui(float mainScale) {
   init_info.CheckVkResultFn = CheckVulkanResult;
   ImGui_ImplVulkan_Init(&init_info);
 
-  // NOTE - Optional load Fonts
-  //......
+  // Load Fonts
+  style.FontSizeBase = 20.0f;
+  if (!io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\segoeui.ttf", 20.0f))
+    io.Fonts->AddFontDefault();
 }
 
 void ui::UIRenderer::DrawUI() {

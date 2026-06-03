@@ -5,6 +5,13 @@
 
 namespace gtic {
 
+namespace ui {
+
+class RecipeNode;
+class DebugPanel;
+
+} // namespace ui
+
 namespace core {
 
 struct Item {
@@ -15,10 +22,13 @@ struct Item {
   ItemCategory m_category = ItemCategory::None;
 
   std::string GetUnit() const;
+  static Item CreateDefaultItem(std::string itemName = "Default Item");
 };
 
 class Recipe {
 public:
+  static Recipe CreateDefaultRecipe();
+
 private:
   std::string m_name = {};
   float m_time = 0.0f;
@@ -29,6 +39,9 @@ private:
   // extra conditions
   std::vector<Item> m_catalysts = {};
   std::vector<std::string> m_extraConditions = {};
+
+  friend ui::RecipeNode;
+  friend ui::DebugPanel;
 };
 
 } // namespace core
